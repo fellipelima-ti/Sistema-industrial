@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#021b3d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Setor Leite em Pó</title>
+  <meta name="description" content="Sistema de fechamento e acompanhamento do setor leite em pó.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <div class="login-box">
+      <h1 id="app-name-login">Setor Leite em Pó</h1>
+      <p class="login-subtitle">Acesso restrito</p>
+      <form id="login-form" class="login-form">
+        <div class="login-field">
+          <label for="login-user">Usuário</label>
+          <input type="text" id="login-user" name="user" autocomplete="username" required>
+        </div>
+        <div class="login-field">
+          <label for="login-password">Senha</label>
+          <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+        </div>
+        <p id="login-error" class="login-error" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary btn-login">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app hidden" id="main-app">
+    <header class="header">
+      <img src="logo.png" alt="Alvoar lácteos" class="header-logo" onerror="this.style.display='none'">
+      <div class="header-right">
+        <div class="header-top">
+          <input type="hidden" id="report-date">
+          <nav class="header-breadcrumb hidden" id="header-breadcrumb" aria-label="Navegação">
+            <a href="#" class="breadcrumb-link" id="breadcrumb-menu">Menu</a>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-current" id="breadcrumb-current"></span>
+          </nav>
+          <div class="header-user-area">
+            <span class="header-user-name" id="header-user-name">Usuário</span>
+            <button type="button" id="btn-logout" class="btn btn-logout" title="Encerrar sessão">Encerrar sessão</button>
+          </div>
+        </div>
+        <h1 id="app-name-header">SETOR LEITE EM PÓ</h1>
+      </div>
+    </header>
+
+    <nav class="dept-menu" id="dept-menu">
+      <div class="dept-menu-header">
+        <div class="dept-menu-header-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <div class="dept-menu-header-text">
+          <h2 class="dept-menu-title">Selecione o departamento</h2>
+          <p class="dept-menu-subtitle">Acesse os módulos do sistema de fechamento</p>
+        </div>
+      </div>
+      <div class="dept-menu-grid">
+        <button type="button" class="dept-card" data-module="controle-perdas"><span class="dept-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><span class="dept-card-name">Fechamento Fracionado</span></button>
+        <button type="button" class="dept-card" data-module="secagem"><span class="dept-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span><span class="dept-card-name">Secagem</span></button>
+        <button type="button" class="dept-card" data-module="sobrepeso"><span class="dept-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M7 12h10"/></svg></span><span class="dept-card-name">Sobrepeso</span></button>
+        <button type="button" class="dept-card" data-module="quadro-sintetico"><span class="dept-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span><span class="dept-card-name">Quadro Sintético</span></button>
+        <button type="button" class="dept-card" data-module="lactose"><span class="dept-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg></span><span class="dept-card-name">Lactose</span></button>
+        <button type="button" class="dept-card" data-module="envase-condensado"><span class="dept-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span><span class="dept-card-name">Envase / Condensado</span></button>
+        <button type="button" class="dept-card" data-module="leite-po"><span class="dept-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2h8l2 4-2 2 2 2 2 4H6l2-4 2-2-2-2-2-2 2-4z"/></svg></span><span class="dept-card-name">Leite em Pó</span></button>
+        <button type="button" class="dept-card" data-module="producao-operador"><span class="dept-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="dept-card-name">Produção por Operador</span></button>
+        <button type="button" class="dept-card" data-module="perdas-embalagens"><span class="dept-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span><span class="dept-card-name">Perdas Embalagens</span></button>
+        <button type="button" class="dept-card" data-module="leite-po-lca"><span class="dept-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span><span class="dept-card-name">Leite Pó / LCA</span></button>
+        <button type="button" class="dept-card" data-module="condensado"><span class="dept-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span><span class="dept-card-name">Condensado</span></button>
+      </div>
+    </nav>
+
+    <section class="module-section hidden" id="module-controle-perdas">
+    <div class="toolbar">
+      <button type="button" id="btn-voltar-menu" class="btn btn-outline">← Voltar ao menu</button>
+      <button type="button" id="add-material" class="btn btn-primary">+ Adicionar material</button>
+      <button type="button" id="save-data" class="btn btn-secondary">Salvar relatório</button>
+      <button type="button" id="load-data" class="btn btn-secondary">Carregar último</button>
+      <button type="button" id="load-history" class="btn btn-outline">Histórico</button>
+      <button type="button" id="export-csv" class="btn btn-outline">Exportar CSV</button>
+      <button type="button" id="export-pdf" class="btn btn-outline">Exportar PDF</button>
+    </div>
+
+    <div id="modal-historico" class="modal hidden">
+      <div class="modal-content">
+        <h3>Histórico de relatórios</h3>
+        <ul id="historico-lista" class="historico-lista"></ul>
+        <button type="button" id="modal-fechar" class="btn btn-outline">Fechar</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <div class="turno-tabs" role="tablist" aria-label="Turnos">
+      <button type="button" class="turno-tab active" data-turno="1" role="tab" aria-selected="true">Turno 1<br><span class="turno-tab-sub">00h às 06h</span></button>
+      <button type="button" class="turno-tab" data-turno="2" role="tab" aria-selected="false">Turno 2<br><span class="turno-tab-sub">06h às 18h</span></button>
+      <button type="button" class="turno-tab" data-turno="3" role="tab" aria-selected="false">Turno 3<br><span class="turno-tab-sub">18h às 00h</span></button>
+    </div>
+
+    <div class="table-wrapper loss-table-container active-turno-1" id="loss-table-container">
+      <table class="loss-table" id="loss-table">
+        <colgroup>
+          <col class="col-code">
+          <col class="col-material">
+          <col class="col-un">
+          <col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num">
+          <col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num">
+          <col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num">
+          <col class="col-actions">
+        </colgroup>
+        <thead>
+          <tr>
+            <th rowspan="2" class="col-code">CÓDIGO</th>
+            <th rowspan="2" class="col-material">MATERIAL</th>
+            <th rowspan="2" class="col-un">UN</th>
+            <th colspan="6" class="shift-header shift-1">
+              <span class="shift-title">TURNO 1</span>
+              <span class="shift-subtitle">00h às 06h</span>
+            </th>
+            <th colspan="6" class="shift-header shift-2">
+              <span class="shift-title">TURNO 2</span>
+              <span class="shift-subtitle">06h às 18h</span>
+            </th>
+            <th colspan="6" class="shift-header shift-3">
+              <span class="shift-title">TURNO 3</span>
+              <span class="shift-subtitle">18h às 00h</span>
+            </th>
+            <th rowspan="2" class="col-actions">Ações</th>
+          </tr>
+          <tr class="subhead">
+            <th class="shift-1 subhead-turno-1">Inicial</th><th class="subhead-turno-1">Receb.</th><th class="subhead-turno-1">Paletes</th><th class="subhead-turno-1">Utiliz.</th><th class="subhead-turno-1">Perda</th><th class="subhead-turno-1">Final</th>
+            <th class="shift-2 subhead-turno-2">Inicial</th><th class="subhead-turno-2">Receb.</th><th class="subhead-turno-2">Paletes</th><th class="subhead-turno-2">Utiliz.</th><th class="subhead-turno-2">Perda</th><th class="subhead-turno-2">Final</th>
+            <th class="shift-3 subhead-turno-3">Inicial</th><th class="subhead-turno-3">Receb.</th><th class="subhead-turno-3">Paletes</th><th class="subhead-turno-3">Utiliz.</th><th class="subhead-turno-3">Perda</th><th class="subhead-turno-3">Final</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Linhas de materiais inseridas via JS -->
+        </tbody>
+        <tfoot id="totals-row">
+          <!-- Totais calculados via JS -->
+        </tfoot>
+      </table>
+    </div>
+
+    <section class="operadores">
+      <h3 class="operadores-titulo">Operadores por turno</h3>
+      <div class="operadores-grid">
+        <div class="operadores-turno operadores-turno-1">
+          <h4 class="turno-titulo">Turno 1</h4>
+          <p class="turno-subtitulo">00h às 06h</p>
+          <input type="text" id="operador-t0-1" placeholder="Operador 1" class="operador-input">
+          <input type="text" id="operador-t0-2" placeholder="Operador 2" class="operador-input">
+          <input type="text" id="operador-t0-3" placeholder="Operador 3" class="operador-input">
+        </div>
+        <div class="operadores-turno operadores-turno-2">
+          <h4 class="turno-titulo">Turno 2</h4>
+          <p class="turno-subtitulo">06h às 18h</p>
+          <input type="text" id="operador-t1-1" placeholder="Operador 1" class="operador-input">
+          <input type="text" id="operador-t1-2" placeholder="Operador 2" class="operador-input">
+          <input type="text" id="operador-t1-3" placeholder="Operador 3" class="operador-input">
+        </div>
+        <div class="operadores-turno operadores-turno-3">
+          <h4 class="turno-titulo">Turno 3</h4>
+          <p class="turno-subtitulo">18h às 00h</p>
+          <input type="text" id="operador-t2-1" placeholder="Operador 1" class="operador-input">
+          <input type="text" id="operador-t2-2" placeholder="Operador 2" class="operador-input">
+          <input type="text" id="operador-t2-3" placeholder="Operador 3" class="operador-input">
+        </div>
+      </div>
+    </section>
+    </section>
+
+    <section class="module-section hidden" id="module-secagem">
+      <div class="module-header">
+        <button type="button" class="btn btn-outline btn-back">← Voltar ao menu</button>
+        <h2>Acompanhamento - SECAGEM</h2>
+      </div>
+      <div class="secagem-toolbar">
+        <button type="button" id="secagem-salvar" class="btn btn-secondary">Salvar</button>
+        <button type="button" id="secagem-carregar" class="btn btn-outline">Carregar</button>
+      </div>
+
+      <div class="secagem-menu" id="secagem-menu">
+        <p class="secagem-menu-title">Selecione o item</p>
+        <div class="secagem-menu-grid">
+          <button type="button" class="secagem-menu-card" data-panel="leite">
+            <span class="secagem-menu-card-name">Análise Leite Fluido</span>
+          </button>
+          <button type="button" class="secagem-menu-card" data-panel="producao">
+            <span class="secagem-menu-card-name">Acompanhamento de Produção</span>
+          </button>
+          <button type="button" class="secagem-menu-card" data-panel="medias">
+            <span class="secagem-menu-card-name">Médias</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="secagem-panel hidden" id="secagem-panel-leite">
+        <button type="button" class="btn btn-outline btn-sm secagem-panel-back">← Voltar</button>
+        <section class="secagem-submodulo">
+          <h3 class="secagem-subtitulo">Análise Leite Fluido</h3>
+          <p class="secagem-topicos-label">Selecione o tópico</p>
+          <div class="secagem-topicos-row">
+            <div class="secagem-topicos" id="secagem-topicos" role="tablist">
+              <button type="button" class="secagem-topico-tab active" data-sec="12" role="tab" aria-selected="true">SEC 12</button>
+              <button type="button" class="secagem-topico-tab" data-sec="13" role="tab" aria-selected="false">SEC 13</button>
+              <button type="button" class="secagem-topico-tab" data-sec="14" role="tab" aria-selected="false">SEC 14</button>
+            </div>
+            <button type="button" id="secagem-adicionar-sec" class="btn btn-primary btn-sm secagem-btn-add-sec" title="Adicionar novo SEC">+ Adicionar SEC</button>
+          </div>
+          <div class="secagem-topicos-content">
+            <div class="secagem-topico active" id="secagem-topico-12" data-sec="12" role="tabpanel">
+              <div class="secagem-block">
+                <h4 class="secagem-block-title">SEC 12</h4>
+                <div class="table-wrapper">
+                  <table class="secagem-table">
+                    <thead>
+                      <tr><th>HORA</th><th>SILO</th><th>VOLUME</th><th>HORAS/SILO</th><th>STATUS</th><th>TEMPERATURA</th><th>ACIDEZ</th><th>MG</th><th>ESD</th><th>EST</th><th>PH</th><th></th></tr>
+                    </thead>
+                    <tbody id="secagem-tbody-12"></tbody>
+                    <tfoot id="secagem-tfoot-12"></tfoot>
+                  </table>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm secagem-add-row" data-sec="12">+ Linha</button>
+              </div>
+            </div>
+            <div class="secagem-topico" id="secagem-topico-13" data-sec="13" role="tabpanel">
+              <div class="secagem-block">
+                <h4 class="secagem-block-title">SEC 13</h4>
+                <div class="table-wrapper">
+                  <table class="secagem-table">
+                    <thead>
+                      <tr><th>HORA</th><th>SILO</th><th>VOLUME</th><th>HORAS/SILO</th><th>STATUS</th><th>TEMPERATURA</th><th>ACIDEZ</th><th>MG</th><th>ESD</th><th>EST</th><th>PH</th><th></th></tr>
+                    </thead>
+                    <tbody id="secagem-tbody-13"></tbody>
+                    <tfoot id="secagem-tfoot-13"></tfoot>
+                  </table>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm secagem-add-row" data-sec="13">+ Linha</button>
+              </div>
+            </div>
+            <div class="secagem-topico" id="secagem-topico-14" data-sec="14" role="tabpanel">
+              <div class="secagem-block">
+                <h4 class="secagem-block-title">SEC 14</h4>
+                <div class="table-wrapper">
+                  <table class="secagem-table">
+                    <thead>
+                      <tr><th>HORA</th><th>SILO</th><th>VOLUME</th><th>HORAS/SILO</th><th>STATUS</th><th>TEMPERATURA</th><th>ACIDEZ</th><th>MG</th><th>ESD</th><th>EST</th><th>PH</th><th></th></tr>
+                    </thead>
+                    <tbody id="secagem-tbody-14"></tbody>
+                    <tfoot id="secagem-tfoot-14"></tfoot>
+                  </table>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm secagem-add-row" data-sec="14">+ Linha</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="secagem-panel hidden" id="secagem-panel-producao">
+        <button type="button" class="btn btn-outline btn-sm secagem-panel-back">← Voltar</button>
+        <section class="secagem-submodulo">
+        <h3 class="secagem-subtitulo">Acompanhamento de Produção</h3>
+        <div class="secagem-block secagem-producao">
+        <div class="table-wrapper">
+          <table class="secagem-table">
+            <thead>
+              <tr><th>DATA</th><th>HORA</th><th>TIPO SECAGEM</th><th>TURNO</th><th>HORA SAÍDA</th><th>QTD</th><th>UMIDADE</th><th>ACIDEZ</th><th></th></tr>
+            </thead>
+            <tbody id="secagem-tbody-prod"></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm secagem-add-row" data-sec="prod">+ Linha</button>
+        </div>
+        <h3 class="secagem-subtitulo secagem-produto-titulo">ANÁLISE DO PRODUTO ACABADO - LEITE EM PÓ</h3>
+        <div class="secagem-block secagem-producao">
+          <div class="table-wrapper overflow-x">
+            <table class="secagem-table secagem-table-produto">
+              <thead>
+                <tr>
+                  <th>HORA</th>
+                  <th>ACIDEZ</th>
+                  <th>UMIDADE</th>
+                  <th>MG (%)</th>
+                  <th>SABOR</th>
+                  <th>ODOR</th>
+                  <th>COR</th>
+                  <th>ASPECTO</th>
+                </tr>
+              </thead>
+              <tbody id="secagem-tbody-produto"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <div class="secagem-panel hidden" id="secagem-panel-medias">
+        <button type="button" class="btn btn-outline btn-sm secagem-panel-back">← Voltar</button>
+        <section class="secagem-submodulo">
+        <h3 class="secagem-subtitulo">Médias</h3>
+        <div class="secagem-medias">
+        <div class="secagem-media-panel">
+          <h4>Médias Leite Fluido</h4>
+          <p class="secagem-medias-info">MG, ACIDEZ e PH calculados a partir do SEC 12 e demais SECs.</p>
+          <label>M.S. (MG) <input type="text" id="sec-media-ms" readonly class="secagem-media-calc"></label>
+          <label>ACIDEZ <input type="text" id="sec-media-acidez" readonly class="secagem-media-calc"></label>
+          <label>PH <input type="text" id="sec-media-ph" readonly class="secagem-media-calc"></label>
+          <button type="button" id="secagem-recalcular-medias" class="btn btn-outline btn-sm secagem-btn-recalcular">Recalcular</button>
+        </div>
+        <div class="secagem-media-panel">
+          <h4>Médias Produto Acabado</h4>
+          <p class="secagem-medias-info">MG, ACIDEZ e UMIDADE = soma de toda a planilha Análise do Produto Acabado.</p>
+          <label>M.S. (MG) <input type="text" id="sec-media-pa-ms" readonly class="secagem-media-calc"></label>
+          <label>ACIDEZ <input type="text" id="sec-media-pa-acidez" readonly class="secagem-media-calc"></label>
+          <label>UMIDADE <input type="text" id="sec-media-pa-umidade" readonly class="secagem-media-calc"></label>
+        </div>
+      </div>
+      </section>
+      </div>
+
+      <div id="secagem-toast" class="toast hidden"></div>
+    </section>
+
+    <section class="module-section hidden" id="module-sobrepeso">
+      <div class="module-header">
+        <button type="button" class="btn btn-outline btn-back">← Voltar ao menu</button>
+        <h2>Sobrepeso</h2>
+      </div>
+      <div class="sobrepeso-toolbar">
+        <button type="button" id="sobrepeso-salvar" class="btn btn-secondary">Salvar</button>
+        <button type="button" id="sobrepeso-carregar" class="btn btn-outline">Carregar</button>
+        <button type="button" id="sobrepeso-preencher-dias" class="btn btn-outline">Preencher dias do mês</button>
+      </div>
+
+      <section class="sobrepeso-submodulo">
+        <h3 class="sobrepeso-subtitulo">Controle de produção Linha SACHE – BOSCH</h3>
+        <div class="sobrepeso-block">
+          <div class="table-wrapper overflow-x">
+            <table class="sobrepeso-table">
+              <thead>
+                <tr>
+                  <th>Data</th><th>Linha</th><th>Total Verificado</th><th>Total Aceito</th><th>Rejeitado Un.</th>
+                  <th>Média Sobrepeso</th><th>Sobrepeso</th><th>Produzido kg</th><th>Sobrepeso kg</th><th>Sobrepeso Perda %</th><th>Rejeitado %</th>
+                </tr>
+              </thead>
+              <tbody id="sobrepeso-tbody-bosch"></tbody>
+              <tfoot id="sobrepeso-tfoot-bosch"><tr class="sobrepeso-row-soma"><td colspan="2"><strong>SOMA</strong></td><td id="sobrepeso-soma-bosch-tv"></td><td id="sobrepeso-soma-bosch-ta"></td><td id="sobrepeso-soma-bosch-ru"></td><td></td><td></td><td id="sobrepeso-soma-bosch-pk"></td><td id="sobrepeso-soma-bosch-sk"></td><td id="sobrepeso-soma-bosch-perda"></td><td id="sobrepeso-soma-bosch-rej"></td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="sobrepeso-submodulo">
+        <h3 class="sobrepeso-subtitulo">Controle de produção Linha SACHE – FAST</h3>
+        <div class="sobrepeso-block">
+          <div class="table-wrapper overflow-x">
+            <table class="sobrepeso-table">
+              <thead>
+                <tr>
+                  <th>Data</th><th>Linha</th><th>Total Verificado</th><th>Total Aceito</th><th>Rejeitado Un.</th>
+                  <th>Média Sobrepeso</th><th>Sobrepeso</th><th>Produzido kg</th><th>Sobrepeso kg</th><th>Sobrepeso Perda %</th><th>Rejeitado %</th>
+                </tr>
+              </thead>
+              <tbody id="sobrepeso-tbody-fast"></tbody>
+              <tfoot id="sobrepeso-tfoot-fast"><tr class="sobrepeso-row-soma"><td colspan="2"><strong>SOMA</strong></td><td id="sobrepeso-soma-fast-tv"></td><td id="sobrepeso-soma-fast-ta"></td><td id="sobrepeso-soma-fast-ru"></td><td></td><td></td><td id="sobrepeso-soma-fast-pk"></td><td id="sobrepeso-soma-fast-sk"></td><td id="sobrepeso-soma-fast-perda"></td><td id="sobrepeso-soma-fast-rej"></td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="sobrepeso-submodulo">
+        <h3 class="sobrepeso-subtitulo">Controle de produção Linha SACHE – VS 750</h3>
+        <div class="sobrepeso-block">
+          <div class="table-wrapper overflow-x">
+            <table class="sobrepeso-table">
+              <thead>
+                <tr>
+                  <th>Data</th><th>Linha</th><th>Total Verificado</th><th>Total Aceito</th><th>Rejeitado Un.</th>
+                  <th>Média Sobrepeso</th><th>Sobrepeso</th><th>Produzido kg</th><th>Sobrepeso kg</th><th>Sobrepeso Perda %</th><th>Rejeitado %</th>
+                </tr>
+              </thead>
+              <tbody id="sobrepeso-tbody-vs750"></tbody>
+              <tfoot id="sobrepeso-tfoot-vs750"><tr class="sobrepeso-row-soma"><td colspan="2"><strong>SOMA VS</strong></td><td id="sobrepeso-soma-vs750-tv"></td><td id="sobrepeso-soma-vs750-ta"></td><td id="sobrepeso-soma-vs750-ru"></td><td></td><td></td><td id="sobrepeso-soma-vs750-pk"></td><td id="sobrepeso-soma-vs750-sk"></td><td id="sobrepeso-soma-vs750-perda"></td><td id="sobrepeso-soma-vs750-rej"></td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <p class="sobrepeso-meta">Meta média sobrepeso: 200 g. Rejeitado % em vermelho quando &gt; 2%.</p>
+      <div id="sobrepeso-toast" class="toast hidden"></div>
+    </section>
+    <section class="module-section hidden" id="module-quadro-sintetico">
+      <div class="module-header">
+        <button type="button" class="btn btn-outline btn-back">← Voltar ao menu</button>
+        <h2>Quadro Sintético</h2>
+      </div>
+
+      <section class="quadro-evaporador" id="quadro-evaporador-1">
+        <h3 class="quadro-evaporador-titulo">Evaporador - I</h3>
+        <div class="quadro-evaporador-layout">
+          <div class="quadro-evaporador-tabela">
+            <div class="table-wrapper">
+              <table class="quadro-evaporador-table" id="evap1-table">
+                <thead>
+                  <tr>
+                    <th>INICIO</th><th>FIM</th><th>TEMPO DE CICLO</th><th>Status</th>
+                    <th>N° BATELADA</th><th>PRODUTO</th><th>VOLUME PRODUZIDO</th><th>Comentários</th><th></th>
+                  </tr>
+                </thead>
+                <tbody id="evap1-tbody"></tbody>
+              </table>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="evap1-add-row">+ Adicionar ciclo</button>
+          </div>
+          <aside class="quadro-evaporador-resumo">
+            <h4 class="quadro-evaporador-resumo-titulo">EVAPORADOR 1 – Meta: 2400 horas</h4>
+            <table class="quadro-evaporador-resumo-table">
+              <thead>
+                <tr><th></th><th>Quantidade</th><th>%</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>N° Total de Ciclos</td><td id="evap1-total-ciclos">0</td><td id="evap1-total-ciclos-pct">–</td></tr>
+                <tr><td>N° de Ciclos Completos</td><td id="evap1-ciclos-completos">0</td><td id="evap1-ciclos-completos-pct">–</td></tr>
+                <tr><td>N° de Ciclos com 80% Atingimento</td><td id="evap1-ciclos-80">0</td><td id="evap1-ciclos-80-pct">–</td></tr>
+                <tr><td>N° de Ciclos Interrompidos</td><td id="evap1-ciclos-interrompidos">0</td><td id="evap1-ciclos-interrompidos-pct">–</td></tr>
+              </tbody>
+            </table>
+          </aside>
+        </div>
+      </section>
+
+      <section class="quadro-evaporador" id="quadro-evaporador-2">
+        <h3 class="quadro-evaporador-titulo">Evaporador - II</h3>
+        <div class="quadro-evaporador-layout">
+          <div class="quadro-evaporador-tabela">
+            <div class="table-wrapper">
+              <table class="quadro-evaporador-table" id="evap2-table">
+                <thead>
+                  <tr>
+                    <th>INICIO</th><th>FIM</th><th>TEMPO DE CICLO</th><th>Status</th>
+                    <th>N° BATELADA</th><th>PRODUTO</th><th>VOLUME PRODUZIDO</th><th>Comentários</th><th></th>
+                  </tr>
+                </thead>
+                <tbody id="evap2-tbody"></tbody>
+              </table>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="evap2-add-row">+ Adicionar ciclo</button>
+          </div>
+          <aside class="quadro-evaporador-resumo">
+            <h4 class="quadro-evaporador-resumo-titulo">EVAPORADOR 2 – Meta: 2400 horas</h4>
+            <table class="quadro-evaporador-resumo-table">
+              <thead>
+                <tr><th></th><th>Quantidade</th><th>%</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>N° Total de Ciclos</td><td id="evap2-total-ciclos">0</td><td id="evap2-total-ciclos-pct">–</td></tr>
+                <tr><td>N° de Ciclos Completos</td><td id="evap2-ciclos-completos">0</td><td id="evap2-ciclos-completos-pct">–</td></tr>
+                <tr><td>N° de Ciclos com 80% Atingimento</td><td id="evap2-ciclos-80">0</td><td id="evap2-ciclos-80-pct">–</td></tr>
+                <tr><td>N° de Ciclos Interrompidos</td><td id="evap2-ciclos-interrompidos">0</td><td id="evap2-ciclos-interrompidos-pct">–</td></tr>
+              </tbody>
+            </table>
+          </aside>
+        </div>
+      </section>
+    </section>
+    <section class="module-section hidden" id="module-lactose">
+      <div class="module-header">
+        <button type="button" class="btn btn-outline btn-back">← Voltar ao menu</button>
+        <h2>Lactose</h2>
+      </div>
+      <div class="lactose-toolbar">
+        <button type="button" id="lactose-salvar" class="btn btn-secondary">Salvar</button>
+        <button type="button" id="lactose-carregar" class="btn btn-outline">Carregar</button>
+        <button type="button" id="lactose-preencher-dias" class="btn btn-outline">Preencher dias do mês</button>
+      </div>
+
+      <section class="lactose-tabela-principal">
+        <div class="lactose-mes-header">
+          <button type="button" id="lactose-principal-mes-prev" class="lactose-mes-btn" title="Mês anterior" aria-label="Mês anterior">‹</button>
+          <h3 class="lactose-subtitulo lactose-mes-nome" id="lactose-principal-mes-nome">Controle diário</h3>
+          <button type="button" id="lactose-principal-mes-next" class="lactose-mes-btn" title="Próximo mês" aria-label="Próximo mês">›</button>
+        </div>
+        <div class="table-wrapper overflow-x">
+          <table class="lactose-table" id="lactose-table-principal">
+            <thead>
+              <tr>
+                <th class="lactose-col-indice"></th>
+                <th id="lactose-dia-1" class="lactose-col-dia">Dia 1</th>
+                <th id="lactose-dia-2" class="lactose-col-dia">Dia 2</th>
+                <th id="lactose-dia-3" class="lactose-col-dia">Dia 3</th>
+                <th id="lactose-dia-4" class="lactose-col-dia">Dia 4</th>
+                <th id="lactose-dia-5" class="lactose-col-dia">Dia 5</th>
+                <th id="lactose-dia-6" class="lactose-col-dia">Dia 6</th>
+                <th id="lactose-dia-7" class="lactose-col-dia">Dia 7</th>
+                <th id="lactose-dia-8" class="lactose-col-dia">Dia 8</th>
+                <th id="lactose-dia-9" class="lactose-col-dia">Dia 9</th>
+                <th id="lactose-dia-10" class="lactose-col-dia">Dia 10</th>
+                <th id="lactose-dia-11" class="lactose-col-dia">Dia 11</th>
+                <th id="lactose-dia-12" class="lactose-col-dia">Dia 12</th>
+                <th id="lactose-dia-13" class="lactose-col-dia">Dia 13</th>
+                <th id="lactose-dia-14" class="lactose-col-dia">Dia 14</th>
+                <th id="lactose-dia-15" class="lactose-col-dia">Dia 15</th>
+                <th id="lactose-dia-16" class="lactose-col-dia">Dia 16</th>
+                <th id="lactose-dia-17" class="lactose-col-dia">Dia 17</th>
+                <th id="lactose-dia-18" class="lactose-col-dia">Dia 18</th>
+                <th id="lactose-dia-19" class="lactose-col-dia">Dia 19</th>
+                <th id="lactose-dia-20" class="lactose-col-dia">Dia 20</th>
+                <th id="lactose-dia-21" class="lactose-col-dia">Dia 21</th>
+                <th id="lactose-dia-22" class="lactose-col-dia">Dia 22</th>
+                <th id="lactose-dia-23" class="lactose-col-dia">Dia 23</th>
+                <th id="lactose-dia-24" class="lactose-col-dia">Dia 24</th>
+                <th id="lactose-dia-25" class="lactose-col-dia">Dia 25</th>
+                <th id="lactose-dia-26" class="lactose-col-dia">Dia 26</th>
+                <th id="lactose-dia-27" class="lactose-col-dia">Dia 27</th>
+                <th id="lactose-dia-28" class="lactose-col-dia">Dia 28</th>
+                <th id="lactose-dia-29" class="lactose-col-dia">Dia 29</th>
+                <th id="lactose-dia-30" class="lactose-col-dia">Dia 30</th>
+                <th id="lactose-dia-31" class="lactose-col-dia">Dia 31</th>
+              </tr>
+            </thead>
+            <tbody id="lactose-tbody-principal"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="lactose-marco">
+        <div class="lactose-mes-header">
+          <button type="button" id="lactose-mes-prev" class="lactose-mes-btn" title="Mês anterior" aria-label="Mês anterior">‹</button>
+          <h3 class="lactose-subtitulo lactose-mes-nome" id="lactose-mes-nome">MARÇO</h3>
+          <button type="button" id="lactose-mes-next" class="lactose-mes-btn" title="Próximo mês" aria-label="Próximo mês">›</button>
+        </div>
+        <div class="table-wrapper overflow-x">
+          <table class="lactose-table lactose-table-marco" id="lactose-table-marco">
+            <thead>
+              <tr>
+                <th class="lactose-col-indice"></th>
+                <th id="lactose-marco-dia-1" class="lactose-col-dia">Dia 1</th>
+                <th id="lactose-marco-dia-2" class="lactose-col-dia">Dia 2</th>
+                <th id="lactose-marco-dia-3" class="lactose-col-dia">Dia 3</th>
+                <th id="lactose-marco-dia-4" class="lactose-col-dia">Dia 4</th>
+                <th id="lactose-marco-dia-5" class="lactose-col-dia">Dia 5</th>
+                <th id="lactose-marco-dia-6" class="lactose-col-dia">Dia 6</th>
+                <th id="lactose-marco-dia-7" class="lactose-col-dia">Dia 7</th>
+                <th id="lactose-marco-dia-8" class="lactose-col-dia">Dia 8</th>
+                <th id="lactose-marco-dia-9" class="lactose-col-dia">Dia 9</th>
+                <th id="lactose-marco-dia-10" class="lactose-col-dia">Dia 10</th>
+                <th id="lactose-marco-dia-11" class="lactose-col-dia">Dia 11</th>
+                <th id="lactose-marco-dia-12" class="lactose-col-dia">Dia 12</th>
+                <th id="lactose-marco-dia-13" class="lactose-col-dia">Dia 13</th>
+                <th id="lactose-marco-dia-14" class="lactose-col-dia">Dia 14</th>
+                <th id="lactose-marco-dia-15" class="lactose-col-dia">Dia 15</th>
+                <th id="lactose-marco-dia-16" class="lactose-col-dia">Dia 16</th>
+                <th id="lactose-marco-dia-17" class="lactose-col-dia">Dia 17</th>
+                <th id="lactose-marco-dia-18" class="lactose-col-dia">Dia 18</th>
+                <th id="lactose-marco-dia-19" class="lactose-col-dia">Dia 19</th>
+                <th id="lactose-marco-dia-20" class="lactose-col-dia">Dia 20</th>
+                <th id="lactose-marco-dia-21" class="lactose-col-dia">Dia 21</th>
+                <th id="lactose-marco-dia-22" class="lactose-col-dia">Dia 22</th>
+                <th id="lactose-marco-dia-23" class="lactose-col-dia">Dia 23</th>
+                <th id="lactose-marco-dia-24" class="lactose-col-dia">Dia 24</th>
+                <th id="lactose-marco-dia-25" class="lactose-col-dia">Dia 25</th>
+                <th id="lactose-marco-dia-26" class="lactose-col-dia">Dia 26</th>
+                <th id="lactose-marco-dia-27" class="lactose-col-dia">Dia 27</th>
+                <th id="lactose-marco-dia-28" class="lactose-col-dia">Dia 28</th>
+                <th id="lactose-marco-dia-29" class="lactose-col-dia">Dia 29</th>
+                <th id="lactose-marco-dia-30" class="lactose-col-dia">Dia 30</th>
+                <th id="lactose-marco-dia-31" class="lactose-col-dia">Dia 31</th>
+              </tr>
+            </thead>
+            <tbody id="lactose-tbody-marco"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="lactose-resultado-mg">
+        <div class="table-wrapper overflow-x">
+          <table class="lactose-table lactose-table-resultado-mg" id="lactose-table-resultado-mg">
+            <thead>
+              <tr>
+                <th id="lactose-resultado-titulo" class="lactose-resultado-mg-titulo">RESULTADO MG PRODUTO ACABADO</th>
+                <th class="lactose-resultado-mg-col-media">Aplicação %</th>
+                <th id="lactose-resultado-dia-1" class="lactose-col-dia">Dia 1</th>
+                <th id="lactose-resultado-dia-2" class="lactose-col-dia">Dia 2</th>
+                <th id="lactose-resultado-dia-3" class="lactose-col-dia">Dia 3</th>
+                <th id="lactose-resultado-dia-4" class="lactose-col-dia">Dia 4</th>
+                <th id="lactose-resultado-dia-5" class="lactose-col-dia">Dia 5</th>
+                <th id="lactose-resultado-dia-6" class="lactose-col-dia">Dia 6</th>
+                <th id="lactose-resultado-dia-7" class="lactose-col-dia">Dia 7</th>
+                <th id="lactose-resultado-dia-8" class="lactose-col-dia">Dia 8</th>
+                <th id="lactose-resultado-dia-9" class="lactose-col-dia">Dia 9</th>
+                <th id="lactose-resultado-dia-10" class="lactose-col-dia">Dia 10</th>
+                <th id="lactose-resultado-dia-11" class="lactose-col-dia">Dia 11</th>
+                <th id="lactose-resultado-dia-12" class="lactose-col-dia">Dia 12</th>
+                <th id="lactose-resultado-dia-13" class="lactose-col-dia">Dia 13</th>
+                <th id="lactose-resultado-dia-14" class="lactose-col-dia">Dia 14</th>
+                <th id="lactose-resultado-dia-15" class="lactose-col-dia">Dia 15</th>
+                <th id="lactose-resultado-dia-16" class="lactose-col-dia">Dia 16</th>
+                <th id="lactose-resultado-dia-17" class="lactose-col-dia">Dia 17</th>
+                <th id="lactose-resultado-dia-18" class="lactose-col-dia">Dia 18</th>
+                <th id="lactose-resultado-dia-19" class="lactose-col-dia">Dia 19</th>
+                <th id="lactose-resultado-dia-20" class="lactose-col-dia">Dia 20</th>
+                <th id="lactose-resultado-dia-21" class="lactose-col-dia">Dia 21</th>
+                <th id="lactose-resultado-dia-22" class="lactose-col-dia">Dia 22</th>
+                <th id="lactose-resultado-dia-23" class="lactose-col-dia">Dia 23</th>
+                <th id="lactose-resultado-dia-24" class="lactose-col-dia">Dia 24</th>
+                <th id="lactose-resultado-dia-25" class="lactose-col-dia">Dia 25</th>
+                <th id="lactose-resultado-dia-26" class="lactose-col-dia">Dia 26</th>
+                <th id="lactose-resultado-dia-27" class="lactose-col-dia">Dia 27</th>
+                <th id="lactose-resultado-dia-28" class="lactose-col-dia">Dia 28</th>
+                <th id="lactose-resultado-dia-29" class="lactose-col-dia">Dia 29</th>
+                <th id="lactose-resultado-dia-30" class="lactose-col-dia">Dia 30</th>
+                <th id="lactose-resultado-dia-31" class="lactose-col-dia">Dia 31</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="lactose-resultado-mg-media-label">MÉDIA</td>
+                <td id="lactose-aplicacao-media" class="lactose-resultado-mg-media-cell">0,0%</td>
+                <td id="lactose-resultado-cell-1" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-2" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-3" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-4" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-5" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-6" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-7" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-8" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-9" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-10" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-11" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-12" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-13" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-14" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-15" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-16" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-17" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-18" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-19" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-20" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-21" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-22" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-23" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-24" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-25" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-26" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-27" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-28" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-29" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-30" class="lactose-resultado-mg-dia-cell"></td>
+                <td id="lactose-resultado-cell-31" class="lactose-resultado-mg-dia-cell"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="lactose-toast" class="toast hidden"></div>
+    </section>
+    <section class="module-section hidden" id="module-envase-condensado">
+      <div class="module-header">
+        <button type="button" class="btn btn-outline btn-back">← Voltar ao menu</button>
+        <h2>Envase / Condensado</h2>
+      </div>
+      <div class="envase-toolbar">
+        <button type="button" id="envase-salvar" class="btn btn-secondary">Salvar</button>
+        <button type="button" id="envase-carregar" class="btn btn-outline">Carregar</button>
+        <div class="envase-mes-header">
+          <button type="button" id="envase-mes-prev" class="lactose-mes-btn" title="Mês anterior" aria-label="Mês anterior">‹</button>
+          <span id="envase-mes-nome" class="envase-mes-nome">MARÇO 2025 (31 dias)</span>
+          <button type="button" id="envase-mes-next" class="lactose-mes-btn" title="Próximo mês" aria-label="Próximo mês">›</button>
+        </div>
+      </div>
+      <div class="envase-tabs">
+        <button type="button" class="envase-tab active" data-planilha="condensado-395">Condensado 395g</button>
+        <button type="button" class="envase-tab" data-planilha="fabrima-200">Fabrima 200g</button>
+        <button type="button" class="envase-tab" data-planilha="mazipack-750">Mazipack 750g</button>
+        <button type="button" class="envase-tab" data-planilha="bosch">BOSCH</button>
+      </div>
+      <div class="envase-planilha-block">
+        <h3 class="envase-planilha-titulo" id="envase-planilha-titulo">Condensado 395g</h3>
+        <div class="table-wrapper overflow-x">
+          <table class="envase-table" id="envase-table">
+            <thead>
+              <tr>
+                <th class="envase-col-data">Data</th>
+                <th class="envase-col-hora">Inicio</th>
+                <th class="envase-col-hora">Fim</th>
+                <th class="envase-col-real">Real</th>
+                <th class="envase-col-produto">Produto</th>
+                <th class="envase-col-obs">Observações</th>
+              </tr>
+            </thead>
+            <tbody id="envase-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="envase-toast" class="toast hidden"></div>
+    </section>
+    <section class="module-section hidden" id="module-leite-po">
+      <div class="module-header">
+        <button type="button" class="btn btn-outline btn-back">← Voltar ao menu</button>
+        <h2>Leite em Pó</h2>
+      </div>
+      <div class="leite-po-toolbar">
+        <button type="button" id="leite-po-salvar" class="btn btn-secondary">Salvar</button>
+        <button type="button" id="leite-po-carregar" class="btn btn-outline">Carregar</button>
+        <div class="leite-po-mes-header">
+          <button type="button" id="leite-po-mes-prev" class="lactose-mes-btn" title="Mês anterior" aria-label="Mês anterior">‹</button>
+          <span id="leite-po-mes-nome" class="leite-po-mes-nome">MARÇO 2025 (31 dias)</span>
+          <button type="button" id="leite-po-mes-next" class="lactose-mes-btn" title="Próximo mês" aria-label="Próximo mês">›</button>
+        </div>
+      </div>
+      <div class="leite-po-tabs">
+        <button type="button" class="leite-po-tab active" data-aba="volume">VOLUME DE LEITE LIBERADO</button>
+        <button type="button" class="leite-po-tab" data-aba="status">STATUS LCA</button>
+      </div>
+      <div class="leite-po-panel active" id="leite-po-panel-volume">
+        <div class="leite-po-planilha">
+          <h3 class="leite-po-titulo">VOLUME DE LEITE LIBERADO</h3>
+          <div class="table-wrapper overflow-x">
+            <table class="leite-po-table" id="leite-po-table-volume">
+              <thead>
+                <tr>
+                  <th class="leite-po-col-data">Data</th>
+                  <th class="leite-po-col-dado">Volume de leite liberado</th>
+                  <th class="leite-po-col-dado">Fornecedor</th>
+                  <th class="leite-po-col-obs">Observações</th>
+                </tr>
+              </thead>
+              <tbody id="leite-po-tbody-volume"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="leite-po-panel" id="leite-po-panel-status">
+        <div class="leite-po-planilha">
+          <h3 class="leite-po-titulo">STATUS LCA</h3>
+          <div class="table-wrapper overflow-x">
+            <table class="leite-po-table" id="leite-po-table-status">
+              <thead>
+                <tr>
+                  <th class="leite-po-col-data">Data</th>
+                  <th class="leite-po-col-dado">Programação PCP</th>
+                  <th class="leite-po-col-dado">Status da fábrica</th>
+                </tr>
+              </thead>
+              <tbody id="leite-po-tbody-status"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div id="leite-po-toast" class="toast hidden"></div>
+    </section>
+    <section class="module-section hidden" id="module-producao-operador">
+      <div class="module-header">
+        <button type="button" class="btn btn-outline btn-back">← Voltar ao menu</button>
+        <h2>Produção por Operador</h2>
+      </div>
+      <div class="producao-operador-toolbar">
+        <button type="button" id="producao-operador-salvar" class="btn btn-secondary">Salvar</button>
+        <button type="button" id="producao-operador-carregar" class="btn btn-outline">Carregar</button>
+        <div class="producao-operador-mes-header">
+          <button type="button" id="producao-operador-mes-prev" class="lactose-mes-btn" title="Mês anterior" aria-label="Mês anterior">‹</button>
+          <span id="producao-operador-mes-nome" class="producao-operador-mes-nome">MARÇO 2026 (31 dias)</span>
+          <button type="button" id="producao-operador-mes-next" class="lactose-mes-btn" title="Próximo mês" aria-label="Próximo mês">›</button>
+        </div>
+      </div>
+      <div class="table-wrapper overflow-x">
+        <table class="producao-operador-table" id="producao-operador-table">
+          <thead>
+            <tr>
+              <th class="producao-operador-col-data">Data</th>
+              <th class="producao-operador-col">Operador</th>
+              <th class="producao-operador-col">Setor</th>
+              <th class="producao-operador-col">Máquina</th>
+              <th class="producao-operador-col">Turno</th>
+              <th class="producao-operador-col">Produto</th>
+              <th class="producao-operador-col">Quantidade Produ.</th>
+              <th class="producao-operador-col">Meta</th>
+              <th class="producao-operador-col">Eficiência</th>
+              <th class="producao-operador-col-obs">Observações</th>
+            </tr>
+          </thead>
+          <tbody id="producao-operador-tbody"></tbody>
+        </table>
+      </div>
+      <div id="producao-operador-toast" class="toast hidden"></div>
+    </section>
+    <section class="module-section hidden" id="module-perdas-embalagens">
+      <div class="module-header">
+        <button type="button" class="btn btn-outline btn-back">← Voltar ao menu</button>
+        <h2>Perdas Embalagens</h2>
+      </div>
+      <div class="perdas-emb-toolbar">
+        <button type="button" id="perdas-emb-salvar" class="btn btn-secondary">Salvar</button>
+        <button type="button" id="perdas-emb-carregar" class="btn btn-outline">Carregar</button>
+        <div class="perdas-emb-mes-header">
+          <button type="button" id="perdas-emb-mes-prev" class="lactose-mes-btn" title="Mês anterior" aria-label="Mês anterior">‹</button>
+          <span id="perdas-emb-mes-nome" class="perdas-emb-mes-nome">MARÇO 2026 (31 dias)</span>
+          <button type="button" id="perdas-emb-mes-next" class="lactose-mes-btn" title="Próximo mês" aria-label="Próximo mês">›</button>
+        </div>
+      </div>
+      <div class="table-wrapper overflow-x">
+        <table class="perdas-emb-table" id="perdas-emb-table">
+          <thead>
+            <tr>
+              <th class="perdas-emb-col-data" rowspan="2">Data</th>
+              <th colspan="3" class="perdas-emb-grupo">FAST</th>
+              <th colspan="3" class="perdas-emb-grupo">VS</th>
+              <th colspan="3" class="perdas-emb-grupo">BOSCH</th>
+              <th colspan="3" class="perdas-emb-grupo">MAQ K</th>
+              <th colspan="3" class="perdas-emb-grupo">MAQ J</th>
+            </tr>
+            <tr>
+              <th class="perdas-emb-sub">Produção</th>
+              <th class="perdas-emb-sub">Descarte</th>
+              <th class="perdas-emb-sub">Perda</th>
+              <th class="perdas-emb-sub">Produção</th>
+              <th class="perdas-emb-sub">Descarte</th>
+              <th class="perdas-emb-sub">Perda</th>
+              <th class="perdas-emb-sub">Produção</th>
+              <th class="perdas-emb-sub">Descarte</th>
+              <th class="perdas-emb-sub">Perda</th>
+              <th class="perdas-emb-sub">Produção</th>
+              <th class="perdas-emb-sub">Descarte</th>
+              <th class="perdas-emb-sub">Perda</th>
+              <th class="perdas-emb-sub">Produção</th>
+              <th class="perdas-emb-sub">Descarte</th>
+              <th class="perdas-emb-sub">Perda</th>
+            </tr>
+          </thead>
+          <tbody id="perdas-emb-tbody"></tbody>
+          <tfoot>
+            <tr id="perdas-emb-row-total" class="perdas-emb-total">
+              <td class="perdas-emb-col-data">TOTAL</td>
+              <td id="perdas-emb-total-fast-prod"></td>
+              <td id="perdas-emb-total-fast-desc"></td>
+              <td id="perdas-emb-total-fast-perda"></td>
+              <td id="perdas-emb-total-vs-prod"></td>
+              <td id="perdas-emb-total-vs-desc"></td>
+              <td id="perdas-emb-total-vs-perda"></td>
+              <td id="perdas-emb-total-bosch-prod"></td>
+              <td id="perdas-emb-total-bosch-desc"></td>
+              <td id="perdas-emb-total-bosch-perda"></td>
+              <td id="perdas-emb-total-maqk-prod"></td>
+              <td id="perdas-emb-total-maqk-desc"></td>
+              <td id="perdas-emb-total-maqk-perda"></td>
+              <td id="perdas-emb-total-maqj-prod"></td>
+              <td id="perdas-emb-total-maqj-desc"></td>
+              <td id="perdas-emb-total-maqj-perda"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div id="perdas-emb-toast" class="toast hidden"></div>
+    </section>
+    <section class="module-section hidden" id="module-leite-po-lca">
+      <div class="module-header">
+        <button type="button" class="btn btn-outline btn-back">← Voltar ao menu</button>
+        <h2>Leite Pó / LCA</h2>
+      </div>
+      <div class="leite-lca-toolbar">
+        <button type="button" id="leite-lca-salvar" class="btn btn-secondary">Salvar</button>
+        <button type="button" id="leite-lca-carregar" class="btn btn-outline">Carregar</button>
+        <div class="leite-lca-data-header">
+          <label for="leite-lca-data">Data:</label>
+          <input type="date" id="leite-lca-data" class="leite-lca-data-input">
+        </div>
+      </div>
+      <div class="leite-lca-tabs">
+        <button type="button" class="leite-lca-tab active" data-aba="producao-turno">Produção por turno</button>
+        <button type="button" class="leite-lca-tab" data-aba="evaporadores">Evaporadores – Leite processado</button>
+      </div>
+      <div class="leite-lca-panel active" id="leite-lca-panel-producao-turno">
+        <h3 class="leite-lca-titulo">Produção por turno (kg)</h3>
+        <div class="table-wrapper overflow-x">
+          <table class="leite-lca-table" id="leite-lca-table-turno">
+            <thead>
+              <tr>
+                <th class="leite-lca-col-item"></th>
+                <th class="leite-lca-col-turno">00:00 às 06:00</th>
+                <th class="leite-lca-col-turno">06:00 às 12:00</th>
+                <th class="leite-lca-col-turno">12:00 às 18:00</th>
+                <th class="leite-lca-col-turno">18:00 às 00:00</th>
+                <th class="leite-lca-col-total">TOTAL</th>
+              </tr>
+            </thead>
+            <tbody id="leite-lca-tbody-turno"></tbody>
+            <tfoot id="leite-lca-tfoot-turno"></tfoot>
+          </table>
+        </div>
+        <div class="leite-lca-obs-grid">
+          <div class="leite-lca-obs-block">
+            <label>Obs 00:00 às 06:00</label>
+            <textarea id="leite-lca-obs-0" class="leite-lca-obs" rows="2"></textarea>
+          </div>
+          <div class="leite-lca-obs-block">
+            <label>Obs 06:00 às 12:00</label>
+            <textarea id="leite-lca-obs-1" class="leite-lca-obs" rows="2"></textarea>
+          </div>
+          <div class="leite-lca-obs-block">
+            <label>Obs 12:00 às 18:00</label>
+            <textarea id="leite-lca-obs-2" class="leite-lca-obs" rows="2"></textarea>
+          </div>
+          <div class="leite-lca-obs-block">
+            <label>Obs 18:00 às 00:00</label>
+            <textarea id="leite-lca-obs-3" class="leite-lca-obs" rows="2"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="leite-lca-panel" id="leite-lca-panel-evaporadores">
+        <h3 class="leite-lca-titulo">Evaporador I – Leite processado (L)</h3>
+        <div class="table-wrapper overflow-x">
+          <table class="leite-lca-table leite-lca-table-evap">
+            <thead>
+              <tr>
+                <th class="leite-lca-col-item"></th>
+                <th class="leite-lca-col-turno">00:00 às 06:00</th>
+                <th class="leite-lca-col-turno">06:00 às 12:00</th>
+                <th class="leite-lca-col-turno">12:00 às 18:00</th>
+                <th class="leite-lca-col-turno">18:00 às 00:00</th>
+                <th class="leite-lca-col-total">TOTAL</th>
+              </tr>
+            </thead>
+            <tbody id="leite-lca-tbody-evap1"></tbody>
+          </table>
+        </div>
+        <h3 class="leite-lca-titulo">Evaporador II – Leite processado (L)</h3>
+        <div class="table-wrapper overflow-x">
+          <table class="leite-lca-table leite-lca-table-evap">
+            <thead>
+              <tr>
+                <th class="leite-lca-col-item"></th>
+                <th class="leite-lca-col-turno">00:00 às 06:00</th>
+                <th class="leite-lca-col-turno">06:00 às 12:00</th>
+                <th class="leite-lca-col-turno">12:00 às 18:00</th>
+                <th class="leite-lca-col-turno">18:00 às 00:00</th>
+                <th class="leite-lca-col-total">TOTAL</th>
+              </tr>
+            </thead>
+            <tbody id="leite-lca-tbody-evap2"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="leite-lca-toast" class="toast hidden"></div>
+    </section>
+    <section class="module-section hidden" id="module-condensado">
+      <div class="module-header">
+        <button type="button" class="btn btn-outline btn-back">← Voltar ao menu</button>
+        <h2>Condensado – Análises</h2>
+      </div>
+      <div class="condensado-toolbar">
+        <button type="button" id="condensado-salvar" class="btn btn-secondary">Salvar</button>
+        <button type="button" id="condensado-carregar" class="btn btn-outline">Carregar</button>
+        <div class="condensado-data-header">
+          <label for="condensado-data">Data:</label>
+          <input type="date" id="condensado-data" class="condensado-data-input">
+        </div>
+      </div>
+      <div class="condensado-tabs">
+        <button type="button" class="condensado-tab active" data-aba="tanques-mistura">Análises Tanques de Mistura</button>
+        <button type="button" class="condensado-tab" data-aba="flash-coller">Análises Flash Coller</button>
+        <button type="button" class="condensado-tab" data-aba="tanques-cristalizacao">Análises Tanques de Cristalização</button>
+      </div>
+      <div class="condensado-panel active" id="condensado-panel-tanques-mistura">
+        <h3 class="condensado-titulo">ANÁLISES TANQUES DE MISTURA</h3>
+        <div class="table-wrapper overflow-x">
+          <table class="condensado-table" id="condensado-table-mistura">
+            <thead>
+              <tr>
+                <th>HORA</th>
+                <th>TQ</th>
+                <th>ACIDEZ</th>
+                <th>TEMPERATURA (°C)</th>
+                <th>BRIX</th>
+                <th>MG (%)</th>
+                <th>TANQUE DESTINO</th>
+              </tr>
+            </thead>
+            <tbody id="condensado-tbody-mistura"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="condensado-panel" id="condensado-panel-flash-coller">
+        <h3 class="condensado-titulo">ANÁLISES FLASH COLLER</h3>
+        <div class="table-wrapper overflow-x">
+          <table class="condensado-table" id="condensado-table-flash">
+            <thead>
+              <tr>
+                <th>HORA</th>
+                <th>TQ (°C)</th>
+                <th>BRIX</th>
+                <th>UMD</th>
+                <th>ACIDEZ</th>
+                <th>VISCOSIDADE</th>
+              </tr>
+            </thead>
+            <tbody id="condensado-tbody-flash"></tbody>
+            <tfoot id="condensado-tfoot-flash"></tfoot>
+          </table>
+        </div>
+      </div>
+      <div class="condensado-panel" id="condensado-panel-tanques-cristalizacao">
+        <h3 class="condensado-titulo">ANÁLISES TANQUES DE CRISTALIZAÇÃO</h3>
+        <div class="table-wrapper overflow-x">
+          <table class="condensado-table" id="condensado-table-cristal">
+            <thead>
+              <tr>
+                <th>HORA</th>
+                <th>TQ</th>
+                <th>TEMPERATURA (°C)</th>
+                <th>CRISTAIS</th>
+                <th>VISCOSIDADE</th>
+                <th>UMIDADE</th>
+                <th>SOLIDOS TOTAIS</th>
+                <th>BRIX</th>
+                <th>MG (%)</th>
+                <th>SABOR</th>
+                <th>COR</th>
+                <th>ACIDEZ</th>
+              </tr>
+            </thead>
+            <tbody id="condensado-tbody-cristal"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="condensado-toast" class="toast hidden"></div>
+    </section>
+  </div>
+
+  <footer class="dev-credit" id="app-footer">© 2025 Alvoar Lácteos · v1.0.0 · Desenvolvido por Fellipe Lima</footer>
+
+  <script src="config.app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.supabase.js"></script>
+  <script src="config.login.js"></script>
+  <script src="db.js"></script>
+  <script src="login.js"></script>
+  <script src="modules.js"></script>
+  <script src="app.js"></script>
+  <script src="secagem.js"></script>
+  <script src="sobrepeso.js"></script>
+  <script src="evaporador.js"></script>
+  <script src="lactose.js"></script>
+  <script src="envase-condensado.js"></script>
+  <script src="leite-po.js"></script>
+  <script src="producao-operador.js"></script>
+  <script src="perdas-embalagens.js"></script>
+  <script src="leite-po-lca.js"></script>
+  <script src="condensado.js"></script>
+</body>
+</html>
