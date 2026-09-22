@@ -126,35 +126,23 @@
 
   function updateMediasLeiteFluidoFromSec() {
     syncSecDataFromDom();
-    var sumMg = 0, sumAcidez = 0, sumPh = 0, nPh = 0;
-    var sec12Mg = 0, sec12Acidez = 0, sec12Ph = 0, nSec12Ph = 0;
+    var sumMg = 0, nMg = 0, sumAcidez = 0, nAcidez = 0, sumPh = 0, nPh = 0;
     getSecIds().forEach(function (secId) {
       var arr = getSecArr(secId);
-      var isSec12 = secId === 12;
       arr.forEach(function (r) {
         var mg = parseNum(r.mg);
-        if (!isNaN(mg)) {
-          sumMg += mg;
-          if (isSec12) sec12Mg += mg;
-        }
+        if (!isNaN(mg)) { sumMg += mg; nMg++; }
         var ac = parseNum(r.acidez);
-        if (!isNaN(ac)) {
-          sumAcidez += ac;
-          if (isSec12) sec12Acidez += ac;
-        }
+        if (!isNaN(ac)) { sumAcidez += ac; nAcidez++; }
         var ph = parseNum(r.ph);
-        if (!isNaN(ph)) {
-          sumPh += ph;
-          nPh++;
-          if (isSec12) { sec12Ph += ph; nSec12Ph++; }
-        }
+        if (!isNaN(ph)) { sumPh += ph; nPh++; }
       });
     });
     var elMs = document.getElementById('sec-media-ms');
     var elAc = document.getElementById('sec-media-acidez');
     var elPh = document.getElementById('sec-media-ph');
-    if (elMs) elMs.value = sumMg !== 0 ? fmtNum(sumMg, 4) + '%' : '';
-    if (elAc) elAc.value = sumAcidez !== 0 ? fmtNum(sumAcidez, 3) + '%' : '';
+    if (elMs) elMs.value = nMg > 0 ? fmtNum(sumMg / nMg, 4) + '%' : '';
+    if (elAc) elAc.value = nAcidez > 0 ? fmtNum(sumAcidez / nAcidez, 3) + '%' : '';
     if (elPh) elPh.value = nPh > 0 ? fmtNum(sumPh / nPh, 2) : '';
   }
 
@@ -174,21 +162,21 @@
 
   function updateMediasProdutoAcabadoFromTable() {
     syncProdutoAcabadoFromDom();
-    var sumMg = 0, sumAcidez = 0, sumUmidade = 0;
+    var sumMg = 0, nMg = 0, sumAcidez = 0, nAcidez = 0, sumUmidade = 0, nUmidade = 0;
     produtoAcabado.forEach(function (r) {
       var mg = parseNum(r.mg);
-      if (!isNaN(mg)) sumMg += mg;
+      if (!isNaN(mg)) { sumMg += mg; nMg++; }
       var ac = parseNum(r.acidez);
-      if (!isNaN(ac)) sumAcidez += ac;
+      if (!isNaN(ac)) { sumAcidez += ac; nAcidez++; }
       var um = parseNum(r.umidade);
-      if (!isNaN(um)) sumUmidade += um;
+      if (!isNaN(um)) { sumUmidade += um; nUmidade++; }
     });
     var elMs = document.getElementById('sec-media-pa-ms');
     var elAc = document.getElementById('sec-media-pa-acidez');
     var elUm = document.getElementById('sec-media-pa-umidade');
-    if (elMs) elMs.value = sumMg !== 0 ? fmtNum(sumMg, 4) + '%' : '';
-    if (elAc) elAc.value = sumAcidez !== 0 ? fmtNum(sumAcidez, 3) + '%' : '';
-    if (elUm) elUm.value = sumUmidade !== 0 ? fmtNum(sumUmidade, 3) + '%' : '';
+    if (elMs) elMs.value = nMg > 0 ? fmtNum(sumMg / nMg, 4) + '%' : '';
+    if (elAc) elAc.value = nAcidez > 0 ? fmtNum(sumAcidez / nAcidez, 3) + '%' : '';
+    if (elUm) elUm.value = nUmidade > 0 ? fmtNum(sumUmidade / nUmidade, 3) + '%' : '';
   }
 
   function renderSecMedias(secId) {
@@ -222,12 +210,12 @@
     }
     tr.appendChild(tdT);
     var tdA = document.createElement('td'); tdA.textContent = sumAcidez !== 0 ? fmtNum(sumAcidez, 3) + '%' : ''; tr.appendChild(tdA); // ACIDEZ (soma)
-    var mediaMgVezesSomaMg = nMg > 0 ? (sumMg / nMg) * sumMg : 0;
-    var tdMg = document.createElement('td'); tdMg.textContent = mediaMgVezesSomaMg !== 0 ? fmtNum(mediaMgVezesSomaMg, 4) + '%' : ''; tr.appendChild(tdMg); // MÉDIA MG × soma de todas as MG
-    var mediaEsdVezesSomaEsd = nEsd > 0 ? (sumEsd / nEsd) * sumEsd : 0;
-    var tdE = document.createElement('td'); tdE.textContent = mediaEsdVezesSomaEsd !== 0 ? fmtNum(mediaEsdVezesSomaEsd, 4) + '%' : ''; tr.appendChild(tdE); // MÉDIA ESD × soma de todas as ESD
-    var mediaEstVezesSomaEst = n > 0 ? (sumEst / n) * sumEst : 0;
-    var tdEst = document.createElement('td'); tdEst.textContent = mediaEstVezesSomaEst !== 0 ? fmtNum(mediaEstVezesSomaEst, 4) + '%' : ''; tr.appendChild(tdEst); // MÉDIA EST × soma de todas as EST
+    var mediaMg = nMg > 0 ? sumMg / nMg : 0;
+    var tdMg = document.createElement('td'); tdMg.textContent = mediaMg !== 0 ? fmtNum(mediaMg, 4) + '%' : ''; tr.appendChild(tdMg); // MÉDIA MG
+    var mediaEsd = nEsd > 0 ? sumEsd / nEsd : 0;
+    var tdE = document.createElement('td'); tdE.textContent = mediaEsd !== 0 ? fmtNum(mediaEsd, 4) + '%' : ''; tr.appendChild(tdE); // MÉDIA ESD
+    var mediaEst = n > 0 ? sumEst / n : 0;
+    var tdEst = document.createElement('td'); tdEst.textContent = mediaEst !== 0 ? fmtNum(mediaEst, 4) + '%' : ''; tr.appendChild(tdEst); // MÉDIA EST
     var tdP = document.createElement('td'); tdP.textContent = nPh > 0 ? fmtNum(sumPh / nPh, 2) + '%' : ''; tr.appendChild(tdP); // PH (média)
     tr.appendChild(document.createElement('td'));
     tfoot.appendChild(tr);
