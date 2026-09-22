@@ -448,6 +448,10 @@
     if (e.target === this) this.classList.add('hidden');
   });
 
+  function csvCampo(v) {
+    return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  }
+
   function exportarCSV() {
     const dados = coletarDados();
     const headers = ['Categoria', 'Código', 'Material', 'Un', 'Turno', 'Inicial', 'Recebido', 'Paletes', 'Utiliz.', 'Perda', 'Final'];
@@ -458,10 +462,10 @@
       for (let t = 0; t < numTurnos; t++) {
         const v = val[t] || {};
         const row = [
-          m.categoria || 'OUTROS',
-          m.codigo,
-          '"' + (m.material || '').replace(/"/g, '""') + '"',
-          m.un || 'KG',
+          csvCampo(m.categoria || 'OUTROS'),
+          csvCampo(m.codigo),
+          csvCampo(m.material),
+          csvCampo(m.un || 'KG'),
           'Turno ' + (t + 1),
           v.inicial ?? '',
           v.recebido ?? '',
@@ -519,14 +523,11 @@
     const operadoresEl = element.querySelector('.operadores');
 
     function addImageWithPagination(pdfDoc, imgData, imgWpx, imgHpx) {
-      const pxPerMm = imgWpx / (pdfPageWidth);
-      let imgHmm = imgHpx / pxPerMm;
-      // If image taller than a page, scale down to fit page width and height
-      if (imgHmm > pdfPageHeight) {
-        const scaleFactor = pdfPageHeight / imgHmm;
-        imgHmm = pdfPageHeight;
-      }
+      const pxPerMm = imgWpx / pdfPageWidth;
+      const imgHmm = imgHpx / pxPerMm;
 
+      // Draw the same full-height image on each page, shifted up so the
+      // page window reveals the next slice (jsPDF clips to the page bounds).
       let positionY = margin;
       pdfDoc.addImage(imgData, 'PNG', margin, positionY, pdfPageWidth, imgHmm);
       let remaining = imgHmm - pdfPageHeight;
